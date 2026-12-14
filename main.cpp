@@ -4,22 +4,11 @@
 using namespace std;
 
 int main() {
-    int rows = 3;
-   int cols = 4;
-   vector<vector<int>> matrix_2d(rows, vector<int>(cols, 0)); // Create a 3x4 matrix initialized with 0
-
-   // Accessing elements
-   matrix_2d[0][0] = 1;
-   matrix_2d[1][1] = 2;
-   matrix_2d[2][2] = 3;
-
-   // Displaying the 2D matrix
-   for (const auto& row : matrix_2d) {
-       for (int elem : row) {
-           cout << elem << " ";
-       }
-       cout << endl;
-   }
+     vector<int> iter_ref_vector{1, 2, 3, 4, 5};
+    int& first = iter_ref_vector[0]; // Reference to the first element
+    cout << "Before push_back, first: " << first << endl; // Output the value of 'first'
+    iter_ref_vector.push_back(6); // This may invalidate the reference 'first' if the vector resizes
+    cout << "After push_back, first: " << first << endl; // Undefined behavior if 'first' is invalidated
 
    return 0;
 }
