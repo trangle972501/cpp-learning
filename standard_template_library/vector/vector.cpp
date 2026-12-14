@@ -114,5 +114,67 @@ int main() {
        cout << endl;
    }
 
+   // ========================= Sắp xếp, tìm kiếm với <algorithm>  =========================
+   #include <algorithm>
+   vector<int> sort_search_vector{5, 2, 9, 1, 5, 6};
+   sort(sort_search_vector.begin(), sort_search_vector.end()); // Sort the vector in ascending order 
+    sort(sort_search_vector.begin(), sort_search_vector.end(), greater<int>()); // Sort the vector in descending order
+
+    auto it = find(sort_search_vector.begin(), sort_search_vector.end(), 5); // Find the first occurrence of 5
+    if (it != sort_search_vector.end()) {
+        cout << "Found 5 at index: " << distance(sort_search_vector.begin(), it) << endl; // Output the index of the found element
+    } else {
+        cout << "5 not found in the vector." << endl;
+    }
+
+    // Tim kiem nhi phan (binary search) trong vector đã được sắp xếp
+    bool has5 = binary_search(sort_search_vector.begin(), sort_search_vector.end(), 5); // Returns true if 5 is found
+    cout << "Binary search for 5: " << (has5 ? "Found" : "Not Found") << endl;
+    auto pos = lower_bound(sort_search_vector.begin(), sort_search_vector.end(), 5); // Returns an iterator to the first element not less than 5
+    if (pos != sort_search_vector.end()) {
+        cout << "Lower bound for 5 is at index: " << distance(sort_search_vector.begin(), pos) << endl;
+    } else {
+        cout << "Lower bound for 5 not found." << endl;
+    }
+
+    // ========================= emplace_back and vector objects =========================
+    struct Person {
+        string name;
+        int age;
+        Person(string n, int a) : name(n), age(a) {}
+    };
+
+    vector<Person> people;
+    people.push_back(Person("An", 30)); // tạo object tạm rồi sao chép/di chuyển
+    people.emplace_back("Binh", 30); // tạo trực tiếp trong vector, hiệu quả hơn
+
+    vector<string> names;
+    string s = "Long characters.......";
+    names.push_back(std::move(s)); // Move the string into the vector, s becomes empty
+    cout << "After move, s: '" << s << "'" << endl; // Output: After move, s: ''
+
+    // ========================= Quy tắc vô hiệu hóa iterator và reference =========================
+    vector<int> iter_ref_vector{1, 2, 3, 4, 5};
+    int& first = iter_ref_vector[0]; // Reference to the first element
+    iter_ref_vector.push_back(6); // This may invalidate the reference 'first' if the vector resizes
+    cout << "After push_back, first: " << first << endl; // Undefined behavior if 'first' is invalidated
+
+    /*
+        Sau khi push_back, insert, reserve hoặc resize làm capacity thay đổi, 
+        toàn bộ iterator, pointer và reference tới phần tử đều có thể bị vô hiệu hóa. 
+        Với erase, các iterator tại và sau vị trí xóa bị vô hiệu hóa.
+     */
+    // Cách xóa an toàn khi duyệt:
+    // Delete all even numbers from the vector while iterating
+    for (auto it = iter_ref_vector.begin(); it != iter_ref_vector.end(); ) {
+        if (*it % 2 == 0) {
+            it = iter_ref_vector.erase(it); // erase returns the next valid iterator
+        } else {
+            ++it; // Only increment if not erasing
+        }
+    }
+    // Or using erase_if (C++20)
+    //std::erase_if(iter_ref_vector, [](int x) { return x % 2 == 0; });
+
     return 0;
 }

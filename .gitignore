@@ -1,75 +1,93 @@
-# Prerequisites
-*.d
+# ===== C++ compiled / build output =====
 
-# Compiled Object files
-*.slo
-*.lo
+# Programs built with no extension (e.g. g++ exercises.cpp -o exercises)
+# Ignore every file without a dot in its name...
+*
+!*.*
+!*/
+# ...but keep common extensionless files that belong in the repo
+!Makefile
+!makefile
+!LICENSE
+!README
+!Dockerfile
+
+# Object files
 *.o
 *.obj
+*.ko
+*.elf
+*.slo
+*.lo
 
-# Precompiled Headers
+# Precompiled headers
 *.gch
 *.pch
 
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+# Compiled dynamic libraries
 *.so
+*.so.*
 *.dylib
 *.dll
-*.so.*
 
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
+# Compiled static libraries
 *.a
+*.la
+*.lai
 *.lib
 
 # Executables
 *.exe
 *.out
 *.app
+*.i*86
+*.x86_64
+*.hex
+
+# Fortran/C++ module files
+*.mod
+*.smod
+
+# Debug files
+*.pdb
+*.ilk
+*.idb
+*.dSYM/
+*.su
+
+# Dependency files
+*.d
 
 # Build directories
-[Bb]uild/
-[Bb]uild-*/
+build/
+Build/
+bin/
+obj/
+out/
+Debug/
+Release/
+x64/
+x86/
 cmake-build-*/
 
-# CMake generated files
-CMakeFiles/
+# CMake generated
 CMakeCache.txt
+CMakeFiles/
 cmake_install.cmake
-Makefile
-install_manifest.txt
+CTestTestfile.cmake
+_deps/
 compile_commands.json
 
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
+# Makefile-generated (if using CMake; remove if you hand-write your Makefile)
+# Makefile
 
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
-
-# Compiled files
-main
-main.dSYM/
-
-# VS Code settings
+# IDE / editor
 .vscode/
+.idea/
+.vs/
+*.suo
+*.user
+*.sln.docstates
+*.swp
+*~
+.DS_Store
