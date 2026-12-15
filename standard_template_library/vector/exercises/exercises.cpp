@@ -1,6 +1,6 @@
 // ĐỀ BÀI LUYỆN TẬP VECTOR
 // Hãy điền code vào các chỗ TODO. Chạy chương trình để xem bài nào còn FAIL.
-// Biên dịch: g++ -std=c++17 -Wall -Wextra -g exercises.cpp -o exercises
+// Biên dịch: g++ -std=c++17 -Wall -Wextra -g exercises.cpp -o exercises && ./exercises
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
@@ -52,31 +52,54 @@ int second_largest(const vector<int>& v) {
 // Gợi ý: idiom erase-remove với std::remove.
 void remove_all(vector<int>& v, int target) {
     // TODO
+    v.erase(remove(v.begin(), v.end(), target), v.end());
+
 }
 
 // Bài 5 (sắp xếp + trùng lặp): trả về bản đã sắp xếp tăng dần và không có phần tử trùng.
 // Gợi ý: sort, unique, erase.
 vector<int> remove_duplicates(vector<int> v) {
     // TODO
+    sort(v.begin(), v.end());
+    v.erase(unique(v.begin(), v.end()), v.end());
     return v;
 }
 
 // Bài 6 (hai con trỏ): đảo ngược vector TẠI CHỖ, không dùng std::reverse.
 void reverse_inplace(vector<int>& v) {
     // TODO
+    if (v.empty()) return;  // size() - 1 trên vector rỗng sẽ tràn số thành SIZE_MAX
+    size_t left = 0;
+    size_t right = v.size() - 1;
+    while (left < right) {
+        swap(v[left], v[right]);
+        left++;
+        right--;
+    }
 }
 
 // Bài 7 (vector 2D): chuyển vị ma trận, m[i][j] -> t[j][i].
 // Ma trận rỗng trả về rỗng. Gợi ý: kích thước kết quả là cols x rows.
 vector<vector<int>> transpose(const vector<vector<int>>& m) {
     // TODO
-    return {};
+    if(m.empty() || m[0].empty()) return {};
+    size_t rows = m.size();
+    size_t cols = m[0].size();
+    vector<vector<int>> t(cols, vector<int>(rows));
+    for(size_t i = 0; i < rows; ++i) {
+        for(size_t j = 0; j < cols; ++j) {
+            t[j][i] = m[i][j];
+        }
+    }
+    return t;
 }
 
 // Bài 8 (tìm kiếm): trả về chỉ số đầu tiên của target, hoặc -1 nếu không có.
 // Lưu ý: so sánh index kiểu size_t với -1 dễ gây lỗi, hãy suy nghĩ kỹ kiểu trả về.
 int find_index(const vector<int>& v, int target) {
     // TODO
+    for (size_t i = 0; i < v.size(); ++i)
+        if (v[i] == target) return static_cast<int>(i);
     return -1;
 }
 
@@ -84,6 +107,13 @@ int find_index(const vector<int>& v, int target) {
 // Hãy chú ý iterator invalidation: erase() trả về iterator tiếp theo.
 vector<int> remove_evens(vector<int> v) {
     // TODO
+    for(auto it = v.begin(); it != v.end(); ) {
+        if(*it % 2 == 0) {
+            it = v.erase(it);
+        } else {
+            ++it;
+        }
+    }
     return v;
 }
 
@@ -91,6 +121,9 @@ vector<int> remove_evens(vector<int> v) {
 // Không được gọi back() khi vector rỗng (undefined behavior).
 int safe_back(const vector<int>& v, int default_value) {
     // TODO
+    if(!v.empty()) {
+        return v.back();
+    }
     return default_value;
 }
 
@@ -99,6 +132,11 @@ int safe_back(const vector<int>& v, int default_value) {
 // Xử lý vector rỗng cẩn thận (phép % với 0 gây lỗi).
 void rotate_left(vector<int>& v, size_t k) {
     // TODO
+    if(v.empty()) return;
+    k %= v.size();
+    reverse(v.begin(), v.begin() + k);
+    reverse(v.begin() + k, v.end());
+    reverse(v.begin(), v.end());
 }
 
 
@@ -128,58 +166,58 @@ int main() {
     CHECK(threw);
 
     // Bài 4
-    // vector<int> r1 = {1, 2, 1, 3, 1};
-    // remove_all(r1, 1);
-    // CHECK(r1 == (vector<int>{2, 3}));
-    // vector<int> r2 = {1, 1};
-    // remove_all(r2, 1);
-    // CHECK(r2.empty());
-    // vector<int> r3 = {2};
-    // remove_all(r3, 9);
-    // CHECK(r3 == (vector<int>{2}));
+    vector<int> r1 = {1, 2, 1, 3, 1};
+    remove_all(r1, 1);
+    CHECK(r1 == (vector<int>{2, 3}));
+    vector<int> r2 = {1, 1};
+    remove_all(r2, 1);
+    CHECK(r2.empty());
+    vector<int> r3 = {2};
+    remove_all(r3, 9);
+    CHECK(r3 == (vector<int>{2}));
 
     // Bài 5
-    // CHECK(remove_duplicates({3, 1, 3, 2, 1}) == (vector<int>{1, 2, 3}));
-    // CHECK(remove_duplicates({}).empty());
+    CHECK(remove_duplicates({3, 1, 3, 2, 1}) == (vector<int>{1, 2, 3}));
+    CHECK(remove_duplicates({}).empty());
 
     // Bài 6
-    // vector<int> v1 = {1, 2, 3, 4};
-    // reverse_inplace(v1);
-    // CHECK(v1 == (vector<int>{4, 3, 2, 1}));
-    // vector<int> v2;
-    // reverse_inplace(v2);
-    // CHECK(v2.empty());
-    // vector<int> v3 = {7};
-    // reverse_inplace(v3);
-    // CHECK(v3 == (vector<int>{7}));
+    vector<int> v1 = {1, 2, 3, 4};
+    reverse_inplace(v1);
+    CHECK(v1 == (vector<int>{4, 3, 2, 1}));
+    vector<int> v2;
+    reverse_inplace(v2);
+    CHECK(v2.empty());
+    vector<int> v3 = {7};
+    reverse_inplace(v3);
+    CHECK(v3 == (vector<int>{7}));
 
     // Bài 7
-    // CHECK(transpose({{1, 2, 3}, {4, 5, 6}}) == (vector<vector<int>>{{1, 4}, {2, 5}, {3, 6}}));
-    // CHECK(transpose({}).empty());
+    CHECK(transpose({{1, 2, 3}, {4, 5, 6}}) == (vector<vector<int>>{{1, 4}, {2, 5}, {3, 6}}));
+    CHECK(transpose({}).empty());
 
     // Bài 8
-    // CHECK(find_index({4, 5, 6}, 5) == 1);
-    // CHECK(find_index({4, 5, 6}, 9) == -1);
-    // CHECK(find_index({}, 1) == -1);
+    CHECK(find_index({4, 5, 6}, 5) == 1);
+    CHECK(find_index({4, 5, 6}, 9) == -1);
+    CHECK(find_index({}, 1) == -1);
 
     // Bài 9
-    // CHECK(remove_evens({1, 2, 3, 4, 6, 5}) == (vector<int>{1, 3, 5}));
-    // CHECK(remove_evens({2, 4}).empty());
+    CHECK(remove_evens({1, 2, 3, 4, 6, 5}) == (vector<int>{1, 3, 5}));
+    CHECK(remove_evens({2, 4}).empty());
 
     // Bài 10
-    // CHECK(safe_back({}, -1) == -1);
-    // CHECK(safe_back({1, 2, 3}, -1) == 3);
+    CHECK(safe_back({}, -1) == -1);
+    CHECK(safe_back({1, 2, 3}, -1) == 3);
 
     // Bài 11
-    // vector<int> rot1 = {1, 2, 3, 4, 5};
-    // rotate_left(rot1, 2);
-    // CHECK(rot1 == (vector<int>{3, 4, 5, 1, 2}));
-    // vector<int> rot2 = {1, 2, 3, 4, 5};
-    // rotate_left(rot2, 7);
-    // CHECK(rot2 == (vector<int>{3, 4, 5, 1, 2}));
-    // vector<int> rot3;
-    // rotate_left(rot3, 3);
-    // CHECK(rot3.empty());
+    vector<int> rot1 = {1, 2, 3, 4, 5};
+    rotate_left(rot1, 2);
+    CHECK(rot1 == (vector<int>{3, 4, 5, 1, 2}));
+    vector<int> rot2 = {1, 2, 3, 4, 5};
+    rotate_left(rot2, 7);
+    CHECK(rot2 == (vector<int>{3, 4, 5, 1, 2}));
+    vector<int> rot3;
+    rotate_left(rot3, 3);
+    CHECK(rot3.empty());
 
     cout << "Kết quả: " << passed << " passed, " << failed << " failed\n";
     return failed == 0 ? 0 : 1;
